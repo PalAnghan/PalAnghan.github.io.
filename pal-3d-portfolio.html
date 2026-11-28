@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pal Anghan · 3D Data Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#070a16;--fg:#eaf2ff;--mut:#9fb0d0;--pink:#ff3cac;--blue:#4cc9f0;--card:rgba(12,16,38,.66);--line:rgba(160,190,255,.25);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#070a16}}
+:root[data-theme="dark"]{--bg:#070a16}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
+#bar{position:fixed;left:0;top:env(safe-area-inset-top,0px);height:3px;width:0;background:linear-gradient(90deg,var(--pink),var(--blue));z-index:5}
+#spacer{height:400vh}
+#ui{position:fixed;inset:0;pointer-events:none;z-index:2}
+.sec{position:absolute;max-width:440px;padding:24px 26px;background:var(--card);border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);top:50%;opacity:var(--o,0);transform:translateY(calc(-50% + var(--y,0px)));pointer-events:none}
+.sec.on{pointer-events:auto}
+.L{left:6vw}.R{right:6vw}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.02;margin:0 0 8px;background:linear-gradient(90deg,var(--pink),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(26px,4vw,38px);margin:0 0 8px}
+p{color:var(--mut);line-height:1.55;margin:8px 0}
+.role{color:var(--fg);font-weight:600;letter-spacing:.02em}
+ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+a{color:var(--blue);text-decoration:none;border-bottom:1px solid transparent}
+a:hover{border-color:var(--blue)}
+.hint{display:inline-block;margin-top:10px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--pink);animation:hint 1.6s ease-in-out infinite}
+@keyframes hint{50%{transform:translateY(6px);opacity:.5}}
+.badge{display:inline-block;margin-top:6px;padding:5px 12px;border-radius:99px;background:rgba(0,230,118,.14);border:1px solid #00e676;color:#7dffb4;font-size:13px}
+@media (max-width:760px){.sec{left:4vw;right:4vw;max-width:none;top:auto;bottom:5vh;padding:18px 20px;transform:translateY(var(--y,0px))}}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="bar"></div>
+<div id="spacer"></div>
+<div id="ui">
+  <section class="sec L" data-k="0">
+    <h1>Pal Anghan</h1>
+    <p class="role">Aspiring Data Analyst · BI · SQL · Power BI · Python</p>
+    <p>I turn raw data into dashboards and decisions. Final-year BCA student from Surat, open to entry-level data roles.</p>
+    <span class="hint">scroll ↓</span>
+  </section>
+  <section class="sec L" data-k="1">
+    <h2>The toolkit</h2>
+    <p>SQL (joins, subqueries, window functions), Power BI (DAX, Power Query), Excel, Python with Pandas, and Tableau.</p>
+    <p>Clean the data, model it, find the insight, then make it easy to read.</p>
+  </section>
+  <section class="sec R" data-k="2">
+    <h2>Selected work</h2>
+    <p>Fly through the gallery. Click a floating card or a link to open its repo.</p>
+    <ul>
+      <li><a href="https://github.com/PalAnghan/Swiggy-Restaurant-Analytics-PowerBI" target="_blank" rel="noopener">Swiggy Restaurant Analytics</a></li>
+      <li><a href="https://github.com/PalAnghan/Retail-Sales-Analytics-PowerBI" target="_blank" rel="noopener">Retail Sales Dashboard</a></li>
+      <li><a href="https://github.com/PalAnghan/Smart_Event_Management_System" target="_blank" rel="noopener">Smart Event Management (SQL)</a></li>
+      <li><a href="https://github.com/PalAnghan/Global-Happiness-Analysis" target="_blank" rel="noopener">Global Happiness Analysis</a></li>
+      <li><a href="https://github.com/PalAnghan/Retail_Sales_Data_Analyzer" target="_blank" rel="noopener">Retail Sales Data Analyzer</a></li>
+    </ul>
+  </section>
+  <section class="sec L" data-k="3">
+    <h2>Let’s talk data</h2>
+    <p>Hiring for an entry-level data analyst or BI role? I’d love to hear about it.</p>
+    <ul>
+      <li><a href="mailto:palanghan8@gmail.com">palanghan8@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/pal-anghan/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/PalAnghan" target="_blank" rel="noopener">GitHub</a></li>
+    </ul>
+    <span class="badge">● open to work</span>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+var cv=document.getElementById('gl'),secs=[].slice.call(document.querySelectorAll('.sec')),bar=document.getElementById('bar');
+var ren;
+try{ren=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});}catch(e){cv.style.display='none';secs.forEach(function(s){s.style.setProperty('--o',1);s.style.position='relative';});return;}
+ren.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+var scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x070a16,0.014);
+var cam=new THREE.PerspectiveCamera(60,1,.1,400);scene.add(cam);
+cam.add(new THREE.AmbientLight(0xffffff,.55));
+var pl1=new THREE.PointLight(0xff3cac,1.3,60);pl1.position.set(-8,8,4);cam.add(pl1);
+var pl2=new THREE.PointLight(0x4cc9f0,1.3,60);pl2.position.set(8,-6,4);cam.add(pl2);
+
+var isM=false,offX=4.2,offY=0;
+function layout(){var w=innerWidth,h=innerHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();isM=w<760||w<h;offX=isM?0:4.2;offY=isM?2.6:0;}
+
+// stars
+var N=2200,pos=new Float32Array(N*3);
+for(var i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*130;pos[i*3+1]=(Math.random()-.5)*80;pos[i*3+2]=30-Math.random()*150;}
+var sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+var stars=new THREE.Points(sg,new THREE.PointsMaterial({color:0xcfe3ff,size:.32,transparent:true,opacity:.85,depthWrite:false}));
+scene.add(stars);
+
+// hero
+var hero=new THREE.Group();scene.add(hero);
+var knot=new THREE.Mesh(new THREE.TorusKnotGeometry(3,.85,180,18),new THREE.MeshStandardMaterial({color:0x2a1650,emissive:0xff3cac,emissiveIntensity:.35,wireframe:true}));
+var ico=new THREE.Mesh(new THREE.IcosahedronGeometry(1.9,1),new THREE.MeshStandardMaterial({color:0x0b2a4a,emissive:0x4cc9f0,emissiveIntensity:.8,wireframe:true}));
+hero.add(knot);hero.add(ico);
+
+// labels
+function label(t,col){var c=document.createElement('canvas');c.width=300;c.height=100;var x=c.getContext('2d');x.font='700 46px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.shadowColor=col;x.shadowBlur=18;x.fillStyle='#fff';x.fillText(t,150,52);
+var s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));s.scale.set(3.6,1.2,1);return s;}
+
+// skill chart
+var chart=new THREE.Group();chart.position.z=-30;scene.add(chart);
+var names=['SQL','Power BI','Excel','Python','Tableau'],cols=[0xff3cac,0xc25bd6,0x784ba0,0x4c8fe0,0x4cc9f0],hs=[6,7.4,4.6,6.4,5],bars=[];
+names.forEach(function(n,i){
+  var g=new THREE.BoxGeometry(1.7,1,1.7);g.translate(0,.5,0);
+  var m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:cols[i],emissive:cols[i],emissiveIntensity:.35,metalness:.3,roughness:.4}));
+  m.add(new THREE.LineSegments(new THREE.EdgesGeometry(g),new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.55})));
+  m.position.set((i-2)*3.2,-3.5,0);chart.add(m);
+  var l=label(n,'#'+cols[i].toString(16).padStart(6,'0'));chart.add(l);
+  bars.push({m:m,l:l,h:hs[i],x:(i-2)*3.2});
+});
+var floor=new THREE.GridHelper(24,24,0x4cc9f0,0x1c2a55);floor.position.set(0,-3.5,0);chart.add(floor);
+
+// project gallery
+var projects=[
+ ['Swiggy Analytics','Power BI · ~9,000 restaurants','https://github.com/PalAnghan/Swiggy-Restaurant-Analytics-PowerBI','#ff3cac'],
+ ['Retail Sales Dashboard','Power BI · 541,909 transactions','https://github.com/PalAnghan/Retail-Sales-Analytics-PowerBI','#c25bd6'],
+ ['Smart Event Management','MySQL · joins & window functions','https://github.com/PalAnghan/Smart_Event_Management_System','#4c8fe0'],
+ ['Global Happiness','Python · 2,116 records','https://github.com/PalAnghan/Global-Happiness-Analysis','#4cc9f0'],
+ ['Retail Data Analyzer','Python · Pandas · charts','https://github.com/PalAnghan/Retail_Sales_Data_Analyzer','#06d6a0']
+];
+var cards=[];
+function cardTex(t,s,col){var c=document.createElement('canvas');c.width=560;c.height=320;var x=c.getContext('2d');
+  var g=x.createLinearGradient(0,0,560,320);g.addColorStop(0,'#141a3d');g.addColorStop(1,'#0a0f26');x.fillStyle=g;x.fillRect(0,0,560,320);
+  x.strokeStyle=col;x.lineWidth=6;x.shadowColor=col;x.shadowBlur=22;x.strokeRect(12,12,536,296);x.shadowBlur=0;
+  x.fillStyle=col;x.fillRect(40,60,70,8);
+  x.fillStyle='#fff';x.font='700 42px system-ui,sans-serif';x.fillText(t,40,140);
+  x.fillStyle='#9fb0d0';x.font='500 27px system-ui,sans-serif';x.fillText(s,40,190);
+  x.fillStyle=col;x.font='600 24px system-ui,sans-serif';x.fillText('open repo →',40,270);
+  return new THREE.CanvasTexture(c);}
+projects.forEach(function(p,i){
+  var a=i*(Math.PI*2/5),m=new THREE.Mesh(new THREE.PlaneGeometry(6.2,3.55),new THREE.MeshBasicMaterial({map:cardTex(p[0],p[1],p[3]),side:THREE.DoubleSide}));
+  m.position.set(Math.cos(a)*8.5,Math.sin(a)*4,-44-i*5.2);m.lookAt(0,0,m.position.z);m.userData={url:p[2],base:m.position.y,ph:i};scene.add(m);cards.push(m);
+});
+
+// contact portal
+var portal=new THREE.Group();portal.position.z=-96;scene.add(portal);var rings=[];
+for(var r=0;r<7;r++){var t=new THREE.Mesh(new THREE.TorusGeometry(2+r*1.1,.06,10,90),new THREE.MeshBasicMaterial({color:new THREE.Color().setHSL(.9-r*.045,.9,.62)}));t.position.z=-r*1.6;portal.add(t);rings.push(t);}
+
+// input
+var tp=0,sp=0,mx=0,my=0;
+function onScroll(){var m=document.documentElement.scrollHeight-innerHeight;tp=m>0?Math.min(1,Math.max(0,scrollY/m)):0;}
+addEventListener('scroll',onScroll,{passive:true});
+addEventListener('resize',function(){layout();onScroll();});
+var ray=new THREE.Raycaster(),mv=new THREE.Vector2();
+function pick(e){mv.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(mv,cam);return ray.intersectObjects(cards)[0];}
+addEventListener('pointermove',function(e){mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1;document.body.style.cursor=(sp>.5&&sp<.85&&pick(e))?'pointer':'';});
+addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))return;if(sp>.5&&sp<.85){var h=pick(e);if(h)window.open(h.object.userData.url,'_blank','noopener');}});
+
+function ease(x){x=Math.min(1,Math.max(0,x));return x*x*(3-2*x);}
+layout();onScroll();sp=tp;
+function tick(ts){requestAnimationFrame(tick);var t=ts*.001;
+  sp+=(tp-sp)*.07;var z=14-sp*95,sw=Math.sin(sp*9);
+  cam.position.set(mx*1.4,-my*.9+sw*.5,z);cam.lookAt(mx*2.4,-my*1.2+sw*.3,z-14);cam.rotation.z+=Math.sin(sp*7)*.05+mx*-.02;
+  hero.position.set(offX,offY,0);knot.rotation.x=t*.25;knot.rotation.y=t*.35;ico.rotation.y=-t*.6;ico.rotation.x=t*.3;
+  chart.position.x=offX;chart.position.y=offY*.6;
+  var near=Math.max(0,1-Math.abs(z+17)/22);
+  bars.forEach(function(b,i){var g=ease(near*1.7-i*.14);var h=Math.max(.01,b.h*g);b.m.scale.y=h;b.l.position.set(b.x,-3.5+h+1.1,0);b.l.material.opacity=g;});
+  chart.rotation.y=Math.sin(t*.4)*.18;
+  cards.forEach(function(c){c.position.y=c.userData.base+Math.sin(t*1.2+c.userData.ph)*.35;});
+  portal.position.x=offX;portal.position.y=offY;rings.forEach(function(r,i){r.rotation.z=t*(.3+i*.08)*(i%2?1:-1);var s=1+Math.sin(t*2-i*.6)*.06;r.scale.set(s,s,1);});
+  stars.rotation.z=t*.012;
+  secs.forEach(function(s){var k=+s.dataset.k,d=sp*3-k,o=Math.max(0,1-Math.abs(d)*1.6);s.style.setProperty('--o',o.toFixed(3));s.style.setProperty('--y',(-d*50).toFixed(1)+'px');s.classList.toggle('on',o>.4);});
+  bar.style.width=(sp*100)+'%';
+  ren.render(scene,cam);
+}
+requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
